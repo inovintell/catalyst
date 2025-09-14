@@ -1,0 +1,7 @@
+{
+  "session_id": "1b1bfe91-3c27-463a-94ce-f17bfb7aa73f",
+  "prompts": [
+    "create simple application that will be hosted in gcp and will let personell from innovintell company (check the site for branding) build newsletter that would be posted to LI and other media:\\\n1. claude code should be exeucted with it's sub-agent @agent-newsletter-agent by means of user interface\n2. user should wait for the command to finish\\\n3. rendering of the output should be provided in a readable way using agent output formatting\\\n4. user should be able to parameterize the tool, by inputting data as in @assets/news-sources.csv for sources location\\\n5. there should be possibility to modify output via refining process"
+  ],
+  "agent_name": "Catalyst"
+}

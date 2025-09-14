@@ -1,0 +1,9 @@
+{
+  "session_id": "c1462691-cc19-4bda-8f96-0a6df19cf8ca",
+  "prompts": [
+    "check tts summary",
+    "file was not created retry",
+    "yeah, it provides mac voice, why not tts from elevenlabs?"
+  ],
+  "agent_name": "Vortex"
+}

@@ -1,0 +1,11 @@
+{
+  "session_id": "f60ffb50-b6ef-428e-9130-82325755a35a",
+  "prompts": [
+    "create git repo in this directory",
+    "add gitignore with logs and .env",
+    "commit with proper message",
+    "also xi.mcp.json should be ignored",
+    "commit rest"
+  ],
+  "agent_name": "Nexus"
+}
