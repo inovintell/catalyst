@@ -15,3 +15,6 @@ lerna-debug.log*
 
 # MCP configuration
 xi.mcp.json
+
+# Claude Code session data
+.claude/data/sessions/

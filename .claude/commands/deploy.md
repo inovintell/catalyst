@@ -145,7 +145,7 @@ cd /Users/clazz/Projects/Inovintell/catalyst-newsletter
    export GCP_REGION="europe-west1"
    ```
 
-6. **Show deployment summary and execute**:
+6. **Show deployment summary**:
    - Show summary:
      ```
      Deploying to: {environment}
@@ -154,13 +154,26 @@ cd /Users/clazz/Projects/Inovintell/catalyst-newsletter
      Service: {SERVICE_NAME}
      ```
 
-7. **Execute deployment script and validate**:
+7. **Rebuild Docker image**:
+   ```bash
+   # Always rebuild image to ensure latest code is deployed
+   # Detect platform and build accordingly
+   if [[ $(uname -m) == "arm64" ]]; then
+     echo "🔨 Building Docker image for ARM64 Mac (linux/amd64 platform)..."
+     docker build --platform linux/amd64 -t ${SERVICE_NAME}:latest .
+   else
+     echo "🔨 Building Docker image..."
+     docker build -t ${SERVICE_NAME}:latest .
+   fi
+   ```
+
+8. **Execute deployment script and validate**:
    ```bash
    chmod +x deploy/gcp-deploy.sh
    ./deploy/gcp-deploy.sh
    ```
 
-8. **Post-deployment validation**:
+9. **Post-deployment validation**:
    ```bash
    # Get service URL
    SERVICE_URL=$(gcloud run services describe ${SERVICE_NAME} \
