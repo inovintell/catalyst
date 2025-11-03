@@ -1,35 +1,33 @@
 # Deploy Catalyst Newsletter
 
-Deploy the Catalyst Newsletter application to GCP using terraform, github actions, or quick script deployment.
+Deploy the Catalyst Newsletter application to GCP using script deployment.
 
 ## Usage
 
 ```
-/deploy [method] [environment]
+/deploy [environment]
 ```
 
 ## Parameters
 
-- **method** (required): Deployment method - `terraform`, `github`, or `script`
 - **environment** (optional): Target environment - `prod` or `staging` (default: `prod`)
 
 ## Examples
 
 ```bash
-/deploy terraform prod      # Deploy to production using Terraform
-/deploy github              # Deploy via GitHub Actions (push to main)
-/deploy script staging      # Quick script deployment to staging
+/deploy prod       # Deploy to production
+/deploy staging    # Deploy to staging
+/deploy            # Deploy to production (default)
 ```
 
 ## Instructions
 
-You are deploying the Catalyst Newsletter application. Follow these steps based on the deployment method specified:
+You are deploying the Catalyst Newsletter application. Follow these steps:
 
 ### Step 1: Validate Input
 
-- Check that the method is one of: `terraform`, `github`, or `script`
 - Check that the environment is one of: `prod` or `staging` (default to `prod` if not specified)
-- If invalid inputs, explain valid options and stop
+- If invalid input, explain valid options and stop
 
 ### Step 2: Change to Project Directory
 
@@ -37,75 +35,7 @@ You are deploying the Catalyst Newsletter application. Follow these steps based 
 cd /Users/clazz/Projects/Inovintell/catalyst-newsletter
 ```
 
-### Step 3: Conditional Deployment Logic
-
-#### IF method is "terraform":
-
-1. **Run deployment**:
-   ```bash
-   cd deploy/gcp
-
-   # Initialize if needed
-   terraform init
-
-   # Show plan first
-   terraform plan -var environment={environment}
-
-   # Apply without confirmation
-   terraform apply -var environment={environment} -auto-approve
-   ```
-
-2. **Post-deployment**:
-   ```bash
-   # Get the Cloud Run URL
-   terraform output cloud_run_url
-
-   # Test health endpoint
-   curl $(terraform output -raw cloud_run_url)/api/health
-   ```
-
-#### IF method is "github":
-
-1. **Pre-deployment checks**:
-   ```bash
-   # Check current branch
-   git branch --show-current
-
-   # Check git status
-   git status
-
-   # Check if there are uncommitted changes
-   git diff --stat
-   ```
-
-2. **If there are uncommitted changes**:
-   - Automatically commit them with a timestamped message
-   - Run: `git add .` and `git commit -m "Deploy: {timestamp}"`
-
-3. **If not on main branch**:
-   - Show current branch
-   - Inform user: "Not on 'main' branch. Switching to main and merging {current_branch}."
-   - Run: `git checkout main && git merge {current_branch}`
-
-4. **Push to trigger deployment**:
-   ```bash
-   git push origin main
-   ```
-
-5. **Show GitHub Actions status**:
-   ```bash
-   # Show recent workflow runs
-   gh run list --limit 3
-
-   # Watch the latest run
-   gh run watch
-   ```
-
-6. **If gh CLI not available**:
-   - Provide GitHub Actions URL: `https://github.com/inovintell/catalyst-newsletter/actions`
-   - Instruct user to monitor deployment progress there
-
-#### IF method is "script":
+### Step 3: Deployment Logic
 
 1. **Pre-deployment checks**:
    ```bash
@@ -189,13 +119,12 @@ cd /Users/clazz/Projects/Inovintell/catalyst-newsletter
 
 ### Step 4: Post-Deployment Summary
 
-Regardless of method, provide a summary:
+Provide a summary:
 
 ```
 ✅ Deployment Complete!
 
 Environment: {environment}
-Method: {method}
 Timestamp: {current_time}
 
 Next Steps:
@@ -222,11 +151,10 @@ If any step fails:
    - Verify project access: `gcloud projects describe {project_id}`
    - Check service status: `gcloud run services list`
    - Review logs: `gcloud run logs read --service=catalyst-newsletter-{environment} --limit=50`
-3. Offer to retry or switch to a different deployment method
+3. Offer to retry the deployment
 4. If critical failure, suggest checking:
    - DEPLOYMENT.md for detailed troubleshooting
    - GCP Console for service status
-   - GitHub Actions logs (if applicable)
 
 ## Safety Checks
 
@@ -303,11 +231,6 @@ gcloud sql connect INSTANCE --user=USER --database=DATABASE
 
 ## Notes
 
-- **Terraform**: Best for infrastructure changes, version controlled state
-- **GitHub Actions**: Best for regular code deployments, automated CI/CD
-- **Script**: Best for quick deployments, testing, emergency fixes
-- All methods use Secret Manager for sensitive data (never hardcoded)
-- Production deployments should prefer terraform or github methods
-- Script method is faster but less traceable than other methods
+- Uses Secret Manager for sensitive data (never hardcoded)
 - **Docker**: Build with `--platform linux/amd64` on Mac ARM64 to avoid exec format errors
 - **Database URL**: Must match exact Prisma + Cloud SQL format (see troubleshooting)
